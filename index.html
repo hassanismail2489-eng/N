@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Numerical Methods Solver</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Numerical Methods Solver</h1>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-target="chapter1-panel">Chapter 1</button>
+      <button type="button" class="tab-btn" data-target="chapter2-panel">Chapter 2</button>
+    </nav>
+
+    <section id="chapter1-panel" class="panel tab-panel active">
+      <form id="root-form">
+        <div class="field">
+          <label for="root-method">Method</label>
+          <select id="root-method">
+            <option value="bisection">Bisection</option>
+            <option value="falsePosition">False Position</option>
+            <option value="newton">Newton</option>
+            <option value="fixedPoint">Simple Fixed Point</option>
+            <option value="secant">Secant</option>
+          </select>
+        </div>
+
+        <div id="root-dynamic-fields" class="grid"></div>
+
+        <div class="field">
+          <label for="tolerance">Error (%)</label>
+          <input id="tolerance" type="number" step="any" value="1">
+        </div>
+
+        <div class="actions">
+          <button type="submit">Solve Root Method</button>
+          <button type="button" id="root-example-btn" class="secondary">Load Example</button>
+        </div>
+      </form>
+
+      <p id="root-alert" class="alert"></p>
+
+      <section id="root-result" class="result">
+        <h3>Result</h3>
+        <p>Root result and iterations will appear here.</p>
+      </section>
+    </section>
+
+    <section id="chapter2-panel" class="panel tab-panel">
+      <form id="linear-form">
+        <div class="field">
+          <label for="linear-method">Method</label>
+          <select id="linear-method">
+            <option value="gaussian">Gaussian Elimination</option>
+            <option value="lu">LU Decomposition</option>
+            <option value="cramer">Cramer's Rule</option>
+          </select>
+        </div>
+
+        <p class="note">Enter the augmented matrix [A|b] (3 rows x 4 columns).</p>
+        <div id="matrix-container"></div>
+
+        <div class="actions">
+          <button type="submit">Solve Linear Method</button>
+          <button type="button" id="linear-example-btn" class="secondary">Load Example</button>
+        </div>
+      </form>
+
+      <p id="linear-alert" class="alert"></p>
+
+      <section id="linear-result" class="result">
+        <h3>Result</h3>
+        <p>Linear method output will appear here.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
